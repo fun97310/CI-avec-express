@@ -9,8 +9,13 @@ build-job:
   script:
     - npm clean-install
     - echo "Compile complete."
+  artifacts:
+    paths:
+      - node_modules/
 
 run-job:      
   stage: run  
   script:
     - npm start
+  dependencies:
+    - build-job
