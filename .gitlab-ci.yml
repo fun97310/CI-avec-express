@@ -1,0 +1,16 @@
+image: node:18
+
+stages:         
+  - build
+  - run
+
+build-job:      
+  stage: build
+  script:
+    - npm clean-install
+    - echo "Compile complete."
+
+run-job:      
+  stage: run  
+  script:
+    - npm start
